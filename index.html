@@ -32,7 +32,10 @@
             <p id="coding-background"></p>>
         </div>
         <div class="projects">
-            <h2 id="projects-header">Some of my favorite projects include</h2>
+            <div class="project-header">
+                <h2 id="projects-header">Some of my favorite projects include</h2> 
+                <button id="expandBtn" class="expand-btn">v</button>
+            </div>
             <main class="project-row">
                 <article class="project-card">
                     <a class="project-img" href="https://www.knowt2blooket.com" target="_blank">
@@ -82,5 +85,15 @@
             <h2 id="cover-letter-header">Cover Letter</h2>
             <p>Click <a href="Cover_Letter.pdf" target="_blank">here</a> to view my cover letter.</p>
         </div>
+        <script>
+            const btn = document.getElementById('expandBtn');
+            const articles = document.querySelectorAll('.project-card');
+
+            btn.addEventListener('click', () => {
+                articles.forEach(article => {
+                    article.classList.toggle('show');
+                });
+            });
+        </script>
     </body>
 </html>
