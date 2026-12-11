@@ -1,46 +1,102 @@
 * {
 	box-sizing: border-box;
 }
+
 body {
-	margin: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	width: min(100% - 32px, 960px);
+	margin: 0 auto;
+	padding: 32px 0;
 	background: #eff2f5;
 	color: #091f32;
 	font-family: Georgia, "Times New Roman", serif;
 	line-height: 1.6;
 }
+
+#banner,
+.hobbies,
+
+.intro-programming,
+.projects,
+.fav_songs,
+.cs-skills,
+.resume,
+.cover-letter {
+	grid-column: 1 / -1;
+}
+
+#banner {
+	margin: 0;
+	text-align: center;
+}
+
+.overview,
+.spirit-animal {
+	padding: 20px;
+	border: 1px solid #dce4ea;
+	border-radius: 12px;
+	background: #fff;
+	max-height: 400px;
+	overflow-y: auto;
+}
+
+h2 {
+	margin-top: 0;
+}
+
+.spirit-animal {
+	text-align: center;
+}
+
+.spirit-animal img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+
+.project-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.project-header h2 {
+	margin: 0;
+}
+
 .expand-btn {
-	display: inline-block;
 	padding: 4px 8px;
 	border: 2px solid #073053;
+	border-radius: 6px;
+	background: #fff;
 	color: #073053;
 	font-family: Arial, sans-serif;
 	font-weight: 1000;
-	text-decoration: none;
-	transition: background-color 160ms ease, transform 160ms ease;
+	cursor: pointer;
 }
-.project-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+
 .project-row {
-	display:flex;
-	flex-wrap: nowrap;
+	display: flex;
 	gap: 16px;
-	width: min(100% - 32px, 1140px);
-	margin: 48px auto;
+	width: 100%;
+	margin: 24px 0 0;
 	overflow-x: auto;
 }
+
 .project-card {
 	display: none;
+	flex: 0 0 min(500px, 100%);
 	flex-direction: column;
-	flex: 0 0 500px;
 	overflow: hidden;
-	background: #f9fdff;
 	border: 1px solid #cfe0e8;
 	border-radius: 16px;
+	background: #f9fdff;
 	box-shadow: 0 12px 32px rgb(65 43 26 / 12%);
 }
+
 .project-card.show {
 	display: flex;
 }
@@ -49,14 +105,14 @@ body {
 	display: block;
 	width: 100%;
 	height: auto;
-	flex-shrink:0;
-	object-fit: cover;
+	max-height: 400px;
+	object-fit: scale-down;
 }
 
 .project-info {
 	display: flex;
-	flex-direction: column;
 	flex: 1;
+	flex-direction: column;
 	padding: clamp(20px, 3vw, 28px);
 }
 
@@ -88,13 +144,13 @@ body {
 }
 
 .project-link {
-	align-self: flex-start;
 	display: inline-block;
+	align-self: flex-start;
 	padding: 10px 16px;
-	border-radius: 6px;
 	margin: 0 0 10px;
+	border-radius: 6px;
 	background: #073053;
-	color: white;
+	color: #fff;
 	font-family: Arial, sans-serif;
 	font-weight: 700;
 	text-decoration: none;
@@ -102,6 +158,41 @@ body {
 }
 
 .project-link:hover {
-	background: #0d4e88;
 	transform: translateY(-1px);
+	background: #0d4e88;
+}
+
+.cs-skills table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.cs-skills th,
+.cs-skills td {
+	padding: 8px;
+}
+
+@media (max-width: 640px) {
+	body {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+		padding: 20px 0;
+	}
+
+	#banner,
+	.overview,
+	.spirit-animal,
+	.hobbies,
+	.fav_songs,
+	.intro-programming,
+	.projects,
+	.cs-skills,
+	.resume,
+	.cover-letter {
+		grid-column: 1;
+	}
+
+	.cs-skills {
+		overflow-x: auto;
+	}
 }
